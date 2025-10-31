@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auberge Camping Amskou</title>
+  <style>
+    :root {
+      --main-color: #2e8b57;
+      --accent-color: #f4b400;
+      --bg-light: #fefefe;
+      --text-dark: #333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 10%;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 1.8em;
+      color: var(--main-color);
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--main-color);
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--main-color);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      background: url('images/background.png') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.55);
+      top: 0;
+      left: 0;
+    }
+
+    .hero h2 {
+      font-size: 3em;
+      z-index: 1;
+      animation: fadeDown 1s ease;
+    }
+
+    .hero p {
+      z-index: 1;
+      font-size: 1.2em;
+      margin-top: 10px;
+      animation: fadeUp 1.3s ease;
+    }
+
+    .hero button {
+      z-index: 1;
+      margin-top: 25px;
+      background: var(--accent-color);
+      border: none;
+      color: #fff;
+      font-size: 1em;
+      padding: 15px 35px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .hero button:hover {
+      transform: scale(1.1);
+      background: #e09e00;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      padding: 100px 10%;
+      text-align: center;
+    }
+
+    section h3 {
+      font-size: 2.2em;
+      color: var(--main-color);
+      margin-bottom: 15px;
+    }
+
+    section p {
+      font-size: 1.1em;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    /* ROOMS */
+    .rooms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .room {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .room:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+    }
+
+    .image-slider {
+      position: relative;
+      width: 100%;
+      height: 220px;
+    }
+
+    .image-slider img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .image-slider button {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: var(--accent-color);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .image-slider button:hover {
+      background: #e09e00;
+    }
+
+    .room h4 {
+      margin: 15px 0 8px;
+      color: var(--main-color);
+      font-size: 1.3em;
+    }
+
+    .room p {
+      padding: 0 15px 20px;
+      color: #555;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: var(--main-color);
+      color: white;
+      padding: 80px 10%;
+      border-radius: 20px;
+      margin-top: 60px;
+    }
+
+    .contact a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #1a1a1a;
+      color: #ccc;
+      text-align: center;
+      padding: 25px 0;
+      margin-top: 80px;
+    }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; padding: 15px 5%; }
+      nav { flex-direction: column; align-items: center; gap: 10px; }
+      .hero h2 { font-size: 2.3em; }
+      section { padding: 60px 5%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Auberge Camping Amskou</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#contact">Contact</a>
+      <a href="https://wa.me/212668518479" target="_blank">WhatsApp</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Welcome to Auberge Camping Amskou</h2>
+    <p>For reservation, call +212 668518479</p>
+    <button onclick="scrollToSection('rooms')">See Our Rooms</button>
+  </section>
+
+  <section id="about">
+    <h3>About Us</h3>
+    <p>Auberge Camping Amskou — Beautiful little home stay in the High Atlas Mountains. Perfect view over Lake Tislit. Room for 5 motorhomes. Electricity via solar or generator. Hospitable welcome from Said and family. Delicious home cooking available.</p>
+    <h3>Note</h3>
+    <p>The rooms are powered by a 12V solar system. A 240V transformer is available to charge phones. Please avoid high-power devices (kettles, hairdryers). 🌞</p>
+  </section>
+
+  <section id="rooms">
+    <h3>Our Rooms & Spaces</h3>
+    <div class="rooms">
+
+      <div class="room">
+        <div class="image-slider">
+          <img src="images/room1.png" alt="Room 1" id="room1" width="300">
+          <button onclick="changeImage('room1', ['images/room1.png', 'images/room.png'])">Next</button>
+        </div>
+        <h4>Room</h4>
+        <p>Comfortable and bright with panoramic lac tislit view.</p>
+      </div>
+
+      <div class="room">
+        <div class="image-slider">
+          <img src="images/camp1.png" alt="Camping" id="room2">
+          <button onclick="changeImage('room2', ['images/camp.png','images/camp1.png'])">Next</button>
+        </div>
+        <h4>Calm Camping</h4>
+        <p>Camp peacefully and calm with your car.</p>
+      </div>
+
+      <div class="room">
+        <div class="image-slider">
+          <img src="images/velos.png" alt="Bikes" id="room3">
+          <button onclick="changeImage('room3', ['images/velos.png')">Next</button>
+        </div>
+        <h4>Bikes</h4>
+        <p>Rent bikes and explore the mountains and lake nearby.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h3>Contact Us</h3>
+    <p>📞 +212 668518479<br>
+       📧 <a href="mailto:said.hachem8@gmail.com">said.hachem8@gmail.com</a><br>
+       📍 Imilchil — Near Lac Tislit</p>
+  </section>
+
+  <footer>
+    © 2025 Auberge Camping Amskou — by Soufian Hachem
+  </footer>
+
+  <script>
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function changeImage(id, images) {
+      const img = document.getElementById(id);
+      const currentSrc = img.src.split('/').pop();
+      let index = images.findIndex(src => currentSrc.endsWith(src.split('/').pop()));
+      img.src = images[(index + 1) % images.length];
+    }
+  </script>
+</body>
+</html>
